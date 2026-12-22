@@ -148,6 +148,14 @@ button.gold{background:var(--gold);color:#4c2b00;box-shadow:inset 0 3px 0 #fff0a
 <section class="scr" id="end"><div><h2 class="out">Veselé Vánoce!</h2><p id="end-p"></p></div><div class="row"><button id="b-ehub">Zpátky do dílny</button><button id="b-etitle" class="alt">Hlavní menu</button></div></section>
 <div id="flash"></div><div id="iris"></div>
 
+<script>
+/* zakázat zoom dvojklepnutím a sevřením prstů (iOS ignoruje user-scalable=no) */
+(()=>{let last=0;const opt={passive:false};
+document.addEventListener('touchend',e=>{if(e.timeStamp-last<350)e.preventDefault();last=e.timeStamp},opt);
+document.addEventListener('dblclick',e=>e.preventDefault(),opt);
+for(const ev of['gesturestart','gesturechange','gestureend'])document.addEventListener(ev,e=>e.preventDefault(),opt);
+document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},opt)})();
+</script>
 <script type="module">
 /* ===================================================================
    Péťa a ztracené dárky
